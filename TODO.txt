@@ -1,0 +1,6 @@
+TODO
+Build network structure - Done
+Implement loss function - Done
+Train and validate models functions - Done
+Train a few models and save best ones
+Test saved models to find final best model
