@@ -18,6 +18,7 @@ class ResidualBlock(nn.Module):
         # Second convolution
         self.conv2 = nn.Conv2d(out_channels, out_channels, kernel_size=3, padding=1)
         self.bn2 = nn.BatchNorm2d(out_channels)
+        self.dropout = nn.Dropout(p=0.3)
 
         # Fixes in/out shape and creates skip
         if in_channels != out_channels:
@@ -29,7 +30,9 @@ class ResidualBlock(nn.Module):
         s = self.proj(x)
         x = F.relu(self.bn1(self.conv1(x)))
         x = F.relu(self.bn2(self.conv2(x)))
-        return F.relu(x + s)
+        out = x + s
+        out = self.dropout(out)
+        return F.relu(out)
 
 # Downsamples input spatially
 # Finds high resolution features and passes to skip for decoder

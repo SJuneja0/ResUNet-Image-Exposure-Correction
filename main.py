@@ -92,48 +92,49 @@ if __name__ == "__main__":
     print("===============")
     print("TRAINING THE MODEL")
 
-    epochs1, lr1, wd1 = 2, 0.001, 0.0001
-    epochs2, lr2, wd2 = 4, 0.001, 0.0001
-    epochs3, lr3, wd3 = 4, 0.002, 0.0000
-    epochs4, lr4, wd4 = 8, 0.001, 0.0001
-    epochs5, lr5, wd5 = 16, 0.001, 0.0001
-    epochs6, lr6, wd6 = 16, 0.002, 0.0000
+    # Set training parameters
+    epochs1, lr1, wd1 = 30, 0.001, 0.0001
+    # epochs2, lr2, wd2 = 4, 0.001, 0.0001
+    # epochs3, lr3, wd3 = 4, 0.002, 0.0000
+    # epochs4, lr4, wd4 = 8, 0.001, 0.0001
+    # epochs5, lr5, wd5 = 16, 0.001, 0.0001
+    # epochs6, lr6, wd6 = 16, 0.002, 0.0000
 
+    # Train each model
     trainer = ModelTrainer(device)
-    scores1 = trainer.train(model1, epochs1, lr1, wd1, crit, train_dataloader, validation_dataloader, is_validate=True, save_path="001")
-    scores2 = trainer.train(model2, epochs2, lr2, wd2, crit, train_dataloader, validation_dataloader, is_validate=True, save_path="002")
-    scores3 = trainer.train(model3, epochs3, lr3, wd3, crit, train_dataloader, validation_dataloader, is_validate=True, save_path="003")
-    scores4 = trainer.train(model4, epochs4, lr4, wd4, crit, subset_dataloader, validation_dataloader, is_validate=True, save_path="004")
-    scores5 = trainer.train(model4, epochs4, lr4, wd4, crit, subset_dataloader, validation_dataloader, is_validate=True, save_path="005")
-    scores6 = trainer.train(model4, epochs4, lr4, wd4, crit, subset_dataloader, validation_dataloader, is_validate=True, save_path="006")
-
+    scores1 = trainer.train(model1, epochs1, lr1, wd1, crit, train_dataloader, validation_dataloader, is_validate=True, save_path="010")
+    # scores2 = trainer.train(model2, epochs2, lr2, wd2, crit, train_dataloader, validation_dataloader, is_validate=True, save_path="002")
+    # scores3 = trainer.train(model3, epochs3, lr3, wd3, crit, train_dataloader, validation_dataloader, is_validate=True, save_path="003")
+    # scores4 = trainer.train(model4, epochs4, lr4, wd4, crit, subset_dataloader, validation_dataloader, is_validate=True, save_path="004")
+    # scores5 = trainer.train(model4, epochs4, lr4, wd4, crit, subset_dataloader, validation_dataloader, is_validate=True, save_path="005")
+    # scores6 = trainer.train(model4, epochs4, lr4, wd4, crit, subset_dataloader, validation_dataloader, is_validate=True, save_path="006")
 
     print(scores1)
-    print(scores2)
-    print(scores3)
-    print(scores4)
-    print(scores5)
-    print(scores6)
+    # print(scores2)
+    # print(scores3)
+    # print(scores4)
+    # print(scores5)
+    # print(scores6)
 
-    all_scores = [scores1, scores2, scores3, scores4, scores5, scores6]
+    all_scores = [scores1] #scores2, scores3, scores4, scores5, scores6]
 
+    # Save model weights for future use
     os.makedirs("models", exist_ok=True)
-    torch.save(model1.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights1.pth"))
-    print("Model weights saved to models/resunet_weights1.pth")
-    torch.save(model2.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights2.pth"))
-    print("Model weights saved to models/resunet_weights2.pth")
-    torch.save(model3.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights3.pth"))
-    print("Model weights saved to models/resunet_weights3.pth")
-    torch.save(model4.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights4.pth"))
-    print("Model weights saved to models/resunet_weights4.pth")  
-    torch.save(model5.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights5.pth"))
-    print("Model weights saved to models/resunet_weights5.pth")  
-    torch.save(model6.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights6.pth"))
-    print("Model weights saved to models/resunet_weights6.pth")  
+    torch.save(model1.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights10.pth"))
+    print("Model weights saved to models/resunet_weights10.pth")
+    # torch.save(model2.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights2.pth"))
+    # print("Model weights saved to models/resunet_weights2.pth")
+    # torch.save(model3.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights3.pth"))
+    # print("Model weights saved to models/resunet_weights3.pth")
+    # torch.save(model4.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights4.pth"))
+    # print("Model weights saved to models/resunet_weights4.pth")  
+    # torch.save(model5.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights5.pth"))
+    # print("Model weights saved to models/resunet_weights5.pth")  
+    # torch.save(model6.state_dict(), os.path.join(os.getcwd(), "models", "resunet_weights6.pth"))
+    # print("Model weights saved to models/resunet_weights6.pth")  
 
-
-
-    with open("training_scores.txt", "w") as f:
+    # Save training scores to a txt
+    with open("training_scores2.txt", "w") as f:
         for i, scores in enumerate(all_scores, start=1):
             f.write(f"=== Model {i} Training Scores ===\n")
             f.write("Epoch\tPSNR\tSSIM\tLPIPS\n")
@@ -141,8 +142,9 @@ if __name__ == "__main__":
                 f.write(f"{epoch+1}\t{scores['psnr'][epoch]}\t{scores['ssim'][epoch]}\t{scores['lpips'][epoch]}\n")
             f.write("\n")  # Add space between models
 
+    # Save training scores to CSV
     # Open CSV file for writing
-    with open("training_scores.csv", "w", newline="") as csvfile:
+    with open("training_scores2.csv", "w", newline="") as csvfile:
         writer = csv.writer(csvfile)
         # Write header row
         header = ["Epoch"]
@@ -159,7 +161,7 @@ if __name__ == "__main__":
             for scores in all_scores:
                 row += [scores["psnr"][epoch], scores["ssim"][epoch], scores["lpips"][epoch]]
             writer.writerow(row)
-    print("Training scores saved to training_scores.csv")
+    print("Training scores saved to training_scores2.csv")
 
      
 
